@@ -1,0 +1,11 @@
+{
+  "entry": "export",
+  "design": "sample-assembly.sc",
+  "params": {
+    "include_stl": true,
+    "include_obj": true,
+    "include_bom_csv": true,
+    "include_print_notes": true
+  },
+  "expect": {}
+}

@@ -1,0 +1,135 @@
+{
+  "id": "project-bundle-export",
+  "name": "Project Bundle Exporter",
+  "version": "0.1.0",
+  "min_host_version": "0.68.0",
+  "description": "Export a complete 3D-printing project bundle from any SolidCraft design: per-body STL and OBJ meshes, grouped BOM.csv with filament weight and cost, PRINT-NOTES.md, and manifest.json.",
+  "capabilities": [
+    "formats@0.2"
+  ],
+  "runtime": {
+    "module": "project-bundle-export.wasm",
+    "commands": [
+      "document.inspect",
+      "inspect.measure",
+      "model.mesh"
+    ],
+    "entries": [
+      {
+        "name": "export",
+        "kind": "exporter",
+        "output": "files",
+        "extensions": [
+          "zip"
+        ],
+        "label": "Project Bundle (STL + BOM + Notes)",
+        "input_schema": {
+          "type": "object",
+          "title": "Export Project Bundle",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/project-bundle-export.svg",
+          "properties": {
+            "include_stl": {
+              "type": "boolean",
+              "title": "Include binary STL meshes",
+              "default": true,
+              "description": "Export one binary STL file per body under stl/."
+            },
+            "include_obj": {
+              "type": "boolean",
+              "title": "Include Wavefront OBJ meshes",
+              "default": false,
+              "description": "Also export OBJ meshes under obj/."
+            },
+            "include_bom_csv": {
+              "type": "boolean",
+              "title": "Include BOM.csv",
+              "default": true,
+              "description": "Group identical parts with dimensions, volume, estimated weight, and cost."
+            },
+            "include_print_notes": {
+              "type": "boolean",
+              "title": "Include PRINT-NOTES.md",
+              "default": true,
+              "description": "Add a summary Markdown sheet with totals and material notes."
+            },
+            "material": {
+              "type": "string",
+              "title": "Filament material",
+              "default": "pla",
+              "oneOf": [
+                {
+                  "const": "pla",
+                  "title": "PLA (1.24 g/cm³)"
+                },
+                {
+                  "const": "petg",
+                  "title": "PETG (1.27 g/cm³)"
+                },
+                {
+                  "const": "abs",
+                  "title": "ABS (1.04 g/cm³)"
+                },
+                {
+                  "const": "asa",
+                  "title": "ASA (1.07 g/cm³)"
+                },
+                {
+                  "const": "tpu",
+                  "title": "TPU (1.21 g/cm³)"
+                }
+              ],
+              "x-solidcraft-section": "Material & Cost",
+              "description": "Density used for estimated filament mass."
+            },
+            "infill_factor": {
+              "type": "number",
+              "title": "Effective fill factor",
+              "default": 0.35,
+              "minimum": 0.1,
+              "maximum": 1.0,
+              "x-solidcraft-section": "Material & Cost",
+              "description": "Estimated solid fraction including walls and infill (0.35 ≈ 3 walls + 20% infill)."
+            },
+            "cost_per_kg": {
+              "type": "number",
+              "title": "Filament cost (per kg)",
+              "default": 20.0,
+              "minimum": 0.0,
+              "maximum": 500.0,
+              "x-solidcraft-section": "Material & Cost",
+              "description": "Spool price per kg in your currency for BOM cost estimates."
+            },
+            "mesh_quality": {
+              "type": "string",
+              "title": "Mesh quality",
+              "default": "standard",
+              "oneOf": [
+                {
+                  "const": "standard",
+                  "title": "Standard"
+                },
+                {
+                  "const": "fine",
+                  "title": "Fine"
+                },
+                {
+                  "const": "finest",
+                  "title": "Finest"
+                }
+              ],
+              "x-solidcraft-section": "Mesh",
+              "description": "Tessellation quality passed to SolidCraft."
+            }
+          }
+        }
+      }
+    ],
+    "limits": {
+      "fuel": 20000000000,
+      "memory_mib": 128,
+      "deadline_ms": 30000
+    }
+  }
+}

@@ -1,0 +1,5 @@
+crate/target/
+project-bundle-export/project-bundle-export.wasm
+project-bundle-export.zip
+out/
+_test_out/

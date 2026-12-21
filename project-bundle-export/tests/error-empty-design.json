@@ -1,0 +1,7 @@
+{
+  "entry": "export",
+  "design": "empty.sc",
+  "expect": {
+    "error": "unsupported"
+  }
+}
