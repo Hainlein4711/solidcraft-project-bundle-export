@@ -26,6 +26,10 @@ Choose **File › Export › Export Project Bundle (STL + BOM + Notes)…** and 
 
 ![Sample exported multi-body assembly](images/bundle-overview.png)
 
+## In SolidCraft
+
+![Project Bundle Exporter in SolidCraft](images/in-app.png)
+
 ## Build & Test
 
 ```sh
