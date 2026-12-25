@@ -3,26 +3,26 @@
   "id": "project-bundle-export",
   "name": "Project Bundle Exporter",
   "kind": "plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
-  "summary": "Export a complete 3D-printing project bundle from any SolidCraft design: per-body binary STL/OBJ meshes, grouped BOM.csv, PRINT-NOTES.md, and manifest.json.",
+  "summary": "Export a whole design for printing in one go: an STL and OBJ for every body, a parts list with filament weight and cost, and print notes.",
   "description": "README.md",
   "category": "tools",
   "tags": [
-    "exporter",
+    "export",
     "stl",
     "obj",
     "bom",
-    "3d-printing",
+    "parts-list",
     "batch-export",
-    "workflow",
-    "cad"
+    "3d-printing",
+    "filament-cost"
   ],
   "permissions": [],
   "files": [
     {
-      "asset": "project-bundle-export-0.1.0.zip",
+      "asset": "project-bundle-export-0.1.1.zip",
       "role": "package"
     },
     {
