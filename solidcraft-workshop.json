@@ -3,7 +3,7 @@
   "id": "project-bundle-export",
   "name": "Project Bundle Exporter",
   "kind": "plugin",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "licence": "Apache-2.0",
   "min_app_version": "0.68.0",
   "summary": "Export a whole design for printing in one go: an STL and OBJ for every body, a parts list with filament weight and cost, and print notes.",
@@ -22,7 +22,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "project-bundle-export-0.1.2.zip",
+      "asset": "project-bundle-export-0.1.3.zip",
       "role": "package"
     },
     {

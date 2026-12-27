@@ -1,0 +1,8 @@
+{
+  "entry": "export",
+  "design": "detailed-body.sc",
+  "params": {
+    "include_obj": true
+  },
+  "expect": {}
+}

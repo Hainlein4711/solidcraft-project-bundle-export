@@ -20,8 +20,8 @@ The plugin runs read-only on a copy of the open design in a WebAssembly sandbox 
 
 Choose **File › Export › Export Project Bundle (STL + BOM + Notes)…** and pick a destination folder or `.zip` file:
 
-- **Meshes:** `Include binary STL meshes` (`stl/*.stl`), optional `Include Wavefront OBJ meshes` (`obj/*.obj`), and `Mesh quality` (`Standard`, `Fine`, `Finest`)
-- **Documentation:** `Include BOM.csv` (groups identical bodies within `0.1 mm`) and `Include PRINT-NOTES.md`
+- **Meshes:** `Include binary STL meshes` (`stl/*.stl`), optional `Include Wavefront OBJ meshes` (`obj/*.obj`), and `Mesh quality` (`Standard`, `Fine`, `Finest`). SolidCraft gives a plugin at most 16384 triangles per body: a more detailed body gets a coarser mesh, at most 0.2 mm off, and `PRINT-NOTES.md` names it
+- **Documentation:** `Include BOM.csv` (groups bodies of equal size within `0.1 mm` and names each of them, since a left and a right part measure the same) and `Include PRINT-NOTES.md`
 - **Material & Cost:** `Filament material` (`PLA`, `PETG`, `ABS`, `ASA`, `TPU`), `Effective fill factor`, and `Filament cost (per kg)`
 
 ![Sample exported multi-body assembly](images/bundle-overview.png)

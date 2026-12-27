@@ -15,7 +15,7 @@ mod component {
 
     use crate::bundle::{
         BodySummary, ExportOptions, build_bom_csv, build_manifest, build_print_notes,
-        encode_binary_stl, encode_obj, sanitize_stem,
+        encode_binary_stl, encode_obj, mesh_tolerances, sanitize_stem,
     };
     use crate::zip_writer::{ZipEntry, build_stored_zip};
 
@@ -108,16 +108,28 @@ mod component {
                 let volume_cm3 = b.get("volume_mm3").and_then(Value::as_f64).unwrap_or(0.0) / 1000.0;
                 let area_cm2 = b.get("area_mm2").and_then(Value::as_f64).unwrap_or(0.0) / 100.0;
 
+                let mut coarser_mesh_mm = None;
                 if opts.include_stl || opts.include_obj {
-                    let tol = match opts.mesh_quality.as_str() {
-                        "fine" => 0.015,
-                        "finest" => 0.005,
-                        _ => 0.05,
+                    let tolerances = mesh_tolerances(&opts.mesh_quality);
+                    let mut found = None;
+                    for tolerance in &tolerances {
+                        match run_json("model.mesh", json!({"body": name, "tolerance": tolerance})) {
+                            Ok(mesh) => {
+                                found = Some((mesh, *tolerance));
+                                break;
+                            }
+                            Err(PluginError::CommandFailed(f)) if f.reason.contains("transfer budget") => {}
+                            Err(e) => return Err(e),
+                        }
+                    }
+                    let Some((mesh, tolerance)) = found else {
+                        return Err(PluginError::Unsupported(format!(
+                            "'{name}' is too detailed: even a coarse mesh has more than the 16384 triangles SolidCraft gives a plugin. Save that body with File › Export as STL, and turn off the meshes here to get the other files."
+                        )));
                     };
-                    let mesh = run_json(
-                        "model.mesh",
-                        json!({"body": name, "tolerance": tol}),
-                    )?;
+                    if tolerance > tolerances[0] {
+                        coarser_mesh_mm = Some(tolerance);
+                    }
                     let positions: Vec<[f32; 3]> = mesh
                         .get("positions")
                         .and_then(Value::as_array)
@@ -171,6 +183,7 @@ mod component {
                     size_mm,
                     volume_cm3,
                     area_cm2,
+                    coarser_mesh_mm,
                 });
             }
 
