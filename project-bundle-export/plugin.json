@@ -1,7 +1,7 @@
 {
   "id": "project-bundle-export",
   "name": "Project Bundle Exporter",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "min_host_version": "0.68.0",
   "description": "Export a complete 3D-printing project bundle from any SolidCraft design: per-body STL and OBJ meshes, grouped BOM.csv with filament weight and cost, PRINT-NOTES.md, and manifest.json.",
   "capabilities": [
@@ -46,7 +46,7 @@
               "type": "boolean",
               "title": "Include BOM.csv",
               "default": true,
-              "description": "Group identical parts with dimensions, volume, estimated weight, and cost."
+              "description": "Group parts of equal size with dimensions, volume, estimated weight, and cost."
             },
             "include_print_notes": {
               "type": "boolean",
@@ -120,7 +120,7 @@
                 }
               ],
               "x-solidcraft-section": "Mesh",
-              "description": "Tessellation quality passed to SolidCraft."
+              "description": "How closely the mesh follows curves: 0.05, 0.015 or 0.005 mm. A body with too many triangles gets a coarser mesh, up to 0.2 mm, and the notes say so."
             }
           }
         }

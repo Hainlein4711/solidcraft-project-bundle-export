@@ -1,0 +1,5 @@
+{
+  "entry": "export",
+  "design": "special-names.sc",
+  "expect": {}
+}
