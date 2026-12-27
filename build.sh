@@ -6,6 +6,7 @@ CLI="${SOLIDCRAFT_CLI:-solidcraft-cli}"
 wasm-tools component new crate/target/wasm32-unknown-unknown/release/project_bundle_export.wasm -o project-bundle-export/project-bundle-export.wasm
 "$CLI" plugin check project-bundle-export
 "$CLI" plugin test project-bundle-export --require-cases
+SOLIDCRAFT_CLI="$CLI" node scripts/check-reuse.mjs project-bundle-export
 rm -f project-bundle-export.zip
 (cd project-bundle-export && zip -rq ../project-bundle-export.zip plugin.json project-bundle-export.wasm icons)
 echo "done: project-bundle-export.zip"
