@@ -32,6 +32,10 @@
     {
       "path": "images/bundle-overview.png",
       "role": "image"
+    },
+    {
+      "path": "images/in-app.png",
+      "role": "image"
     }
   ]
 }
